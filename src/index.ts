@@ -90,6 +90,8 @@ export default function plugin(
             vcsUiApp.maps.eventHandler,
           ),
           exportFeature,
+          isThemeAvailable: (themeName): boolean =>
+            !!vcsUiApp.contentTree.hasKey(themeName),
         },
         i18n: createLuxTplI18n(i18next),
       });
