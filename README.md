@@ -14,7 +14,7 @@ All params are required (see `config.json` for production values):
 
 - `luxGetInfoUrl` - URL to the aggregated feature info API
 - `luxLocalesUrl` - URL to the geoportail translation files used by the templates
-- `templatesConfig` - `geoportalUrl` of the 2D geoportal, for map links and as the base of the templates' relative URLs; the URLs themselves come with `@geoportallux/feature-info-templates`
+- `geoportalUrl` - URL of the 2D geoportal, for map links and as the base of the templates' relative URLs; the URLs themselves come with `@geoportallux/feature-info-templates`
 - `credentials` - RequestCredentials property for feature info requests: `omit`, `same-origin` or `include`. `include` is needed to get role-specific results when the viewer and the API are on different origins
 
 ## Feature info

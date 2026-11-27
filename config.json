@@ -3,7 +3,5 @@
   "credentials": "include",
   "luxGetInfoUrl": "https://map.geoportail.lu/getfeatureinfo",
   "luxLocalesUrl": "https://map.geoportail.lu/assets/locales",
-  "templatesConfig": {
-    "geoportalUrl": "https://map.geoportail.lu/"
-  }
+  "geoportalUrl": "https://map.geoportail.lu/"
 }
