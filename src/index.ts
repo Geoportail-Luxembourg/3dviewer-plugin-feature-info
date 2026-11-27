@@ -9,17 +9,17 @@ import {
   createLuxTplI18n,
   createLuxTplI18next,
 } from '@geoportallux/feature-info-templates';
-import type { LuxTplConfig } from '@geoportallux/feature-info-templates';
 import { name, version, mapVersion } from '../package.json';
 import LuxProvider, { isLux2dLayer, ROW_TITLE } from './provider.js';
 import LuxView from './view.js';
 import createProfileMapAdapter from './profileMapAdapter.js';
+import exportFeature from './exportFeature.js';
 
 type PluginConfig = {
   credentials: RequestCredentials;
   luxGetInfoUrl: string;
   luxLocalesUrl: string;
-  templatesConfig: LuxTplConfig;
+  geoportalUrl: string;
 };
 
 type AuthPlugin = {
@@ -73,7 +73,7 @@ export default function plugin(
       );
       view = new LuxView({
         context: {
-          config: options.templatesConfig,
+          geoportalUrl: options.geoportalUrl,
           user: computed(() => {
             const auth = vcsUiApp.plugins.getByKey(
               '@geoportallux/lux-3dviewer-plugin-auth',
@@ -88,6 +88,9 @@ export default function plugin(
             helperLayer,
             vcsUiApp.maps.eventHandler,
           ),
+          exportFeature,
+          isThemeAvailable: (themeName): boolean =>
+            !!vcsUiApp.contentTree.hasKey(themeName),
         },
         i18n: createLuxTplI18n(i18next),
       });
